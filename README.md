@@ -211,3 +211,13 @@ Pull Request: #7.
 
 Реалізація: feature/backend-specific-errors.
 Pull Request: #8.
+
+## Груповий аналіз завдань
+
+- Реалізовано POST /analyze/batch.
+- Підтримується аналіз декількох завдань одним запитом.
+- Додано перевірку вхідних даних.
+- Успішно пройдено 18 із 18 тестів.
+
+Реалізація: feature/backend-batch-analysis.
+Pull Request: #9.
