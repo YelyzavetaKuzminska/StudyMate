@@ -179,3 +179,14 @@ Pull Request: #4.
 
 Реалізація: feature/backend-service.
 Pull Request: #5.
+
+## Контрольована обробка помилок backend
+
+- Реалізовано обробку винятків провайдера.
+- Додано повернення HTTP 503.
+- Створено тестовий FailingProvider.
+- Збережено сумісність успішних відповідей REST API.
+- Успішно пройдено 11 із 11 автоматизованих тестів.
+
+Реалізація: feature/backend-error-handling.
+Pull Request: #6.
