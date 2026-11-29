@@ -168,3 +168,14 @@ Pull Request: #3.
 
 Реалізація: feature/backend-di.
 Pull Request: #4.
+
+## Сервісний рівень backend
+
+- Створено окремий модуль service.py.
+- Реалізовано клас TaskService.
+- Впроваджено Dependency Injection для сервісного рівня.
+- Збережено сумісність REST API.
+- Успішно пройдено 10 із 10 автоматизованих тестів.
+
+Реалізація: feature/backend-service.
+Pull Request: #5.
