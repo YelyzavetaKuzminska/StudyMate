@@ -1,5 +1,6 @@
 from domain import TaskAnalysis
 from providers import TaskProvider
+from errors import ProviderUnavailableError
 
 
 class TaskService:
@@ -7,4 +8,9 @@ class TaskService:
         self.provider = provider
 
     def analyze(self, task: str) -> TaskAnalysis:
-        return self.provider.analyze(task)
+        try:
+            return self.provider.analyze(task)
+        except Exception as exc:
+            raise ProviderUnavailableError(
+                "Analysis provider unavailable"
+            ) from exc
