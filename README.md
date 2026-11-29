@@ -201,3 +201,13 @@ Pull Request: #6.
 
 Реалізація: feature/backend-domain-errors.
 Pull Request: #7.
+
+## Уточнення обробки винятків backend
+
+- Замінено загальне перехоплення Exception на конкретні типи винятків.
+- Реалізовано обробку RuntimeError, ConnectionError та TimeoutError.
+- Неочікувані винятки не приховуються.
+- Успішно пройдено 15 із 15 автоматизованих тестів.
+
+Реалізація: feature/backend-specific-errors.
+Pull Request: #8.
