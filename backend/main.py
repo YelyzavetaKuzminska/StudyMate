@@ -47,3 +47,24 @@ def analyze_task(
         category=result.category,
         recommendation=result.recommendation
     )
+
+from models import BatchTaskRequest, BatchTaskResponse
+
+
+@app.post("/analyze/batch", response_model=BatchTaskResponse)
+def analyze_batch(
+    request: BatchTaskRequest,
+    service: TaskService = Depends(get_service)
+):
+    if not request.tasks or any(not task.strip() for task in request.tasks):
+        raise HTTPException(
+            status_code=400,
+            detail="Введіть навчальні завдання"
+        )
+
+    results = [
+        analyze_task(TaskRequest(task=task), service)
+        for task in request.tasks
+    ]
+
+    return BatchTaskResponse(results=results)
