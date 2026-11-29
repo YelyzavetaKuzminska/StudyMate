@@ -10,7 +10,7 @@ class TaskService:
     def analyze(self, task: str) -> TaskAnalysis:
         try:
             return self.provider.analyze(task)
-        except Exception as exc:
+        except (RuntimeError, ConnectionError, TimeoutError) as exc:
             raise ProviderUnavailableError(
                 "Analysis provider unavailable"
             ) from exc
