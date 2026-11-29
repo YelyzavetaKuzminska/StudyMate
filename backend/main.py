@@ -1,3 +1,4 @@
+from service import TaskService
 from providers import TaskProvider, RealProvider
 from fastapi import FastAPI, HTTPException, Depends
 from models import TaskRequest, TaskResponse
@@ -14,10 +15,16 @@ def get_provider() -> TaskProvider:
     return RealProvider()
 
 
+def get_service(
+    provider: TaskProvider = Depends(get_provider)
+) -> TaskService:
+    return TaskService(provider)
+
+
 @app.post("/analyze", response_model=TaskResponse)
 def analyze_task(
     request: TaskRequest,
-    provider: TaskProvider = Depends(get_provider)
+    service: TaskService = Depends(get_service)
 ):
     task = request.task.strip()
 
@@ -27,7 +34,7 @@ def analyze_task(
             detail="Введіть навчальне завдання"
         )
 
-    result = provider.analyze(task)
+    result = service.analyze(task)
 
     return TaskResponse(
         category=result.category,
