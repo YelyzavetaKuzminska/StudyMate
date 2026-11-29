@@ -247,3 +247,11 @@ python -m uvicorn main:app --host 0.0.0.0 --port 8000
 ### Запуск тестів
 
 python -m pytest tests/ -q
+
+## Конфігурація backend
+
+STUDYMATE_PROVIDER=real — основний провайдер.
+STUDYMATE_PROVIDER=mock — тестовий провайдер.
+
+Конфігурація зберігається у backend/config.py.
+Доменні помилки обробляються централізовано.
