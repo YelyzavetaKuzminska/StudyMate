@@ -25,3 +25,15 @@ task_analyzer.py містить логіку класифікації завда
 визначення пріоритету та формування рекомендацій.
 tests/test_main.py містить автоматизовані регресійні тести.
 Контракт API залишився незмінним.
+
+## Оновлена архітектура backend
+
+- main.py — REST API та впровадження залежностей.
+- models.py — DTO-моделі запитів і відповідей.
+- domain.py — доменна модель TaskAnalysis.
+- providers.py — TaskProvider, RealProvider та MockProvider.
+- task_analyzer.py — бізнес-логіка аналізу завдань.
+- tests/ — автоматизовані тести.
+
+Залежності передаються через FastAPI Depends.
+Контракт REST API залишився незмінним.

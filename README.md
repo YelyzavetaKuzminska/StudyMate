@@ -156,3 +156,15 @@ Pull Request: #2.
 
 Реалізація: feature/backend-refactoring.
 Pull Request: #3.
+
+## Dependency Injection та розділення моделей
+
+- Створено інтерфейс TaskProvider.
+- Реалізовано RealProvider та MockProvider.
+- Впроваджено Dependency Injection через FastAPI Depends.
+- Розділено DTO та доменні моделі.
+- Збережено сумісність REST API.
+- Успішно пройдено 9 із 9 автоматизованих тестів.
+
+Реалізація: feature/backend-di.
+Pull Request: #4.
