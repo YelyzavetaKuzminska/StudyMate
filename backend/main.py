@@ -34,7 +34,13 @@ def analyze_task(
             detail="Введіть навчальне завдання"
         )
 
-    result = service.analyze(task)
+    try:
+        result = service.analyze(task)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Сервіс аналізу тимчасово недоступний"
+        ) from exc
 
     return TaskResponse(
         category=result.category,
