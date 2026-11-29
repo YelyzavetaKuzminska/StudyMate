@@ -57,3 +57,18 @@ TaskService сервер повертає HTTP 503
 
 Для порожнього завдання збережено HTTP 400.
 Поточна реалізація використовує загальний except Exception.
+
+## Власні винятки
+
+Модуль errors.py містить базовий виняток
+TaskAnalysisError та спеціалізований
+ProviderUnavailableError.
+
+TaskService перетворює винятки провайдера
+на ProviderUnavailableError.
+
+REST API обробляє конкретний тип винятку
+та повертає HTTP 503.
+
+Загальне перехоплення Exception залишається
+на сервісному рівні.

@@ -190,3 +190,14 @@ Pull Request: #5.
 
 Реалізація: feature/backend-error-handling.
 Pull Request: #6.
+
+## Власні винятки backend
+
+- Створено модуль errors.py.
+- Реалізовано TaskAnalysisError та ProviderUnavailableError.
+- Перенесено перетворення винятків до сервісного рівня.
+- Збережено сумісність REST API.
+- Успішно пройдено 12 із 12 автоматизованих тестів.
+
+Реалізація: feature/backend-domain-errors.
+Pull Request: #7.
