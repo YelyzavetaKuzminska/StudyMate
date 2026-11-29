@@ -1,3 +1,4 @@
+from errors import ProviderUnavailableError
 from service import TaskService
 from providers import TaskProvider, RealProvider
 from fastapi import FastAPI, HTTPException, Depends
@@ -36,7 +37,7 @@ def analyze_task(
 
     try:
         result = service.analyze(task)
-    except Exception as exc:
+    except ProviderUnavailableError as exc:
         raise HTTPException(
             status_code=503,
             detail="Сервіс аналізу тимчасово недоступний"
