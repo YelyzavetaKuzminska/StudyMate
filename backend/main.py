@@ -1,10 +1,20 @@
 from errors import ProviderUnavailableError
 from service import TaskService
-from providers import TaskProvider, RealProvider
+from providers import TaskProvider, RealProvider, MockProvider
+from config import PROVIDER
+from fastapi.responses import JSONResponse
 from fastapi import FastAPI, HTTPException, Depends
 from models import TaskRequest, TaskResponse
 
 app = FastAPI(title="StudyMate AI API")
+
+
+@app.exception_handler(ProviderUnavailableError)
+async def provider_error_handler(request, exc):
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Сервіс аналізу тимчасово недоступний"}
+    )
 
 
 @app.get("/health")
@@ -13,7 +23,11 @@ def health():
 
 
 def get_provider() -> TaskProvider:
-    return RealProvider()
+    if PROVIDER == "mock":
+        return MockProvider()
+    if PROVIDER == "real":
+        return RealProvider()
+    raise ValueError("Unknown provider configuration")
 
 
 def get_service(
@@ -35,13 +49,7 @@ def analyze_task(
             detail="Введіть навчальне завдання"
         )
 
-    try:
-        result = service.analyze(task)
-    except ProviderUnavailableError as exc:
-        raise HTTPException(
-            status_code=503,
-            detail="Сервіс аналізу тимчасово недоступний"
-        ) from exc
+    result = service.analyze(task)
 
     return TaskResponse(
         category=result.category,
