@@ -38,6 +38,19 @@
         android:gravity="top|start"
         android:padding="12dp" />
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Доступний час для навчання:"
+        android:textColor="#333333"
+        android:textSize="16sp" />
+
+    <Spinner
+        android:id="@+id/timeSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="48dp" />
+
     <Button
         android:id="@+id/analyzeButton"
         android:layout_width="match_parent"
