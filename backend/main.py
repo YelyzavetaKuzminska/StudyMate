@@ -49,7 +49,7 @@ def analyze_task(
             detail="Введіть навчальне завдання"
         )
 
-    result = service.analyze(task)
+    result = service.analyze(task, request.available_minutes)
 
     return TaskResponse(
         category=result.category,

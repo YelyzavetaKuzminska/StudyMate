@@ -2,9 +2,13 @@ package com.example.helloworld
 
 import android.os.Bundle
 import android.text.SpannableString
+import android.text.style.StyleSpan
+import android.graphics.Typeface
 import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.widget.Button
+import android.widget.Spinner
+import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -34,6 +38,27 @@ class MainActivity : AppCompatActivity() {
         val loadingIndicator =
             findViewById<ProgressBar>(R.id.loadingIndicator)
 
+        val timeSpinner = findViewById<Spinner>(R.id.timeSpinner)
+
+        val timeOptions = listOf(
+            "Без обмеження",
+            "15 хвилин",
+            "30 хвилин",
+            "60 хвилин"
+        )
+
+        val timeAdapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            timeOptions
+        )
+
+        timeAdapter.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        )
+
+        timeSpinner.adapter = timeAdapter
+
         historyButton.setOnClickListener {
             showHistory()
         }
@@ -45,6 +70,13 @@ class MainActivity : AppCompatActivity() {
                 resultText.text =
                     "Будь ласка, введіть навчальне завдання."
                 return@setOnClickListener
+            }
+
+            val availableMinutes = when (timeSpinner.selectedItemPosition) {
+                1 -> 15
+                2 -> 30
+                3 -> 60
+                else -> null
             }
 
             loadingIndicator.visibility = View.VISIBLE
@@ -70,6 +102,14 @@ class MainActivity : AppCompatActivity() {
 
                     val requestBody = JSONObject()
                     requestBody.put("task", task)
+
+                    if (availableMinutes != null) {
+                        requestBody.put(
+                            "available_minutes",
+                            availableMinutes
+                        )
+                    }
+
 
                     connection.outputStream.use { output ->
                         output.write(
@@ -146,7 +186,52 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun colorPriority(text: String): SpannableString {
-        val styledText = SpannableString(text)
+        val formattedText = text
+            .replace(" План на ", "\n\nПлан на ")
+            .replace(
+                Regex("""(План на \d+ хв): """),
+                "$1:\n\n"
+            )
+            .replace("; ", "\n\n")
+            .replace(
+                Regex("""(\d+ хв — )(\p{Ll})""")
+            ) {
+                it.groupValues[1] +
+                    it.groupValues[2].uppercase()
+            }
+
+        val styledText = SpannableString(formattedText)
+
+        val headings = Regex(
+            """Категорія:|Рекомендація:|План на \d+ хв:|Пріоритет: (Високий|Середній|Низький)"""
+        )
+
+        for (match in headings.findAll(formattedText)) {
+            styledText.setSpan(
+                StyleSpan(Typeface.BOLD),
+                match.range.first,
+                match.range.last + 1,
+                0
+            )
+        }
+
+        val timePattern = Regex("""\d+ хв(?= —)""")
+
+        for (match in timePattern.findAll(formattedText)) {
+            styledText.setSpan(
+                StyleSpan(Typeface.BOLD),
+                match.range.first,
+                match.range.last + 1,
+                0
+            )
+
+            styledText.setSpan(
+                ForegroundColorSpan(0xFF6650A4.toInt()),
+                match.range.first,
+                match.range.last + 1,
+                0
+            )
+        }
 
         val priorityColors = mapOf(
             "Високий" to 0xFFC62828.toInt(),
@@ -156,7 +241,7 @@ class MainActivity : AppCompatActivity() {
 
         for ((priority, color) in priorityColors) {
             val phrase = "Пріоритет: $priority"
-            val start = text.indexOf(phrase)
+            val start = formattedText.indexOf(phrase)
 
             if (start >= 0) {
                 styledText.setSpan(
